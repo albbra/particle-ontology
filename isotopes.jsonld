@@ -1,0 +1,282 @@
+[
+  {
+    "@id": "http://example.org/particle-element-ontology#Oxygen16",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Oxygen16Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 16
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Oxygen"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Oxygen-16"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Beryllium9",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Beryllium9Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 9
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Beryllium"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Beryllium-9"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Neon20",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Neon20Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 20
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Neon"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Neon-20"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Helium4",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Helium4Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 4
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Helium"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Helium-4"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Nitrogen14",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Nitrogen14Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 14
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Nitrogen"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Nitrogen-14"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Fluorine19",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Fluorine19Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 19
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Fluorine"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Fluorine-19"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Lithium7",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Lithium7Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 7
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Lithium"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Lithium-7"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Carbon12",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Carbon12Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 12
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Carbon"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Carbon-12"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Hydrogen1",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Hydrogen1Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Hydrogen"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Hydrogen-1 (protium)"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Boron11",
+    "@type": [
+      "http://example.org/particle-element-ontology#Isotope"
+    ],
+    "http://example.org/particle-element-ontology#hasIsotopeNucleus": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Boron11Nucleus"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassNumber": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 11
+      }
+    ],
+    "http://example.org/particle-element-ontology#isotopeOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Boron"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Boron-11"
+      }
+    ]
+  }
+]

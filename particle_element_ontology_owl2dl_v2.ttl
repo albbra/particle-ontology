@@ -1,0 +1,949 @@
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/particle-element-ontology> a owl:Ontology ;
+    rdfs:label "Particle and Chemical Element Ontology"@en ;
+    dcterms:description "An educational OWL ontology representing selected Standard Model particles, composite particles, atoms, chemical elements, and selected isotopes."@en ;
+    rdfs:comment "A data-driven ontology of selected particles, chemical elements, isotopes, nuclei and atoms."@en,
+        "Composition quantities are represented by OWL 2 DL qualified-cardinality restrictions. No named constituent-occurrence individuals are generated."@en,
+        "Mass values are approximate reference values. Quark masses depend on the renormalization scheme and scale. Neutrino mass limits are represented separately from measured masses. This ontology is an educational model, not a complete physical theory."@en,
+        "Scientific source data is maintained in modular JSON-LD files; composition quantities are maintained in composition.json and converted to OWL 2 DL qualified-cardinality restrictions."@en ;
+    owl:versionInfo "2.0" .
+
+:Antiparticle a owl:Class ;
+    rdfs:label "Antiparticle"@en ;
+    rdfs:comment "A fundamental particle with the corresponding opposite additive quantum numbers to its particle counterpart."@en ;
+    rdfs:subClassOf :FundamentalParticle .
+
+:BottomQuark a :Quark ;
+    rdfs:label "Bottom quark"@en ;
+    :hasAntiparticle :AntiBottomQuark ;
+    :hasElectricCharge -0.3333333 ;
+    :hasMassMeVc2 4180.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:CharmQuark a :Quark ;
+    rdfs:label "Charm quark"@en ;
+    :hasAntiparticle :AntiCharmQuark ;
+    :hasElectricCharge 0.6666667 ;
+    :hasMassMeVc2 1270.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:DownQuark a :DownQuarkType,
+        :Quark ;
+    rdfs:label "Down quark"@en ;
+    :hasAntiparticle :AntiDownQuark ;
+    :hasElectricCharge -0.3333333 ;
+    :hasMassMeVc2 4.7 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:Electron a :ElectronType,
+        :Lepton ;
+    rdfs:label "Electron"@en ;
+    :hasAntiparticle :Positron ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 0.510999 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:ElectronNeutrino a :Lepton ;
+    rdfs:label "Electron neutrino"@en ;
+    :hasAntiparticle :ElectronAntineutrino ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 ;
+    rdfs:comment "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."@en .
+
+:Gluon a :GaugeBoson ;
+    rdfs:label "Gluon"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 0.0 ;
+    :hasSpin 1.0 ;
+    :massValueStatus "approximate reference value" .
+
+:HiggsBoson a :ScalarBoson ;
+    rdfs:label "Higgs boson"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 125100.0 ;
+    :hasSpin 0.0 ;
+    :massValueStatus "approximate reference value" .
+
+:Muon a :Lepton ;
+    rdfs:label "Muon"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 105.658 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:MuonNeutrino a :Lepton ;
+    rdfs:label "Muon neutrino"@en ;
+    :hasAntiparticle :MuonAntineutrino ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 .
+
+:Neutron a :Baryon,
+        :NeutronType ;
+    rdfs:label "Neutron"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 939.565 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:Photon a :GaugeBoson ;
+    rdfs:label "Photon"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 0.0 ;
+    :hasSpin 1.0 ;
+    :massValueStatus "approximate reference value" .
+
+:Proton a :Baryon,
+        :ProtonType ;
+    rdfs:label "Proton"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 938.272 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:StrangeQuark a :Quark ;
+    rdfs:label "Strange quark"@en ;
+    :hasAntiparticle :AntiStrangeQuark ;
+    :hasElectricCharge -0.3333333 ;
+    :hasMassMeVc2 93.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:Tau a :Lepton ;
+    rdfs:label "Tau"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 1776.86 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:TauNeutrino a :Lepton ;
+    rdfs:label "Tau neutrino"@en ;
+    :hasAntiparticle :TauAntineutrino ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 .
+
+:TopQuark a :Quark ;
+    rdfs:label "Top quark"@en ;
+    :hasAntiparticle :AntiTopQuark ;
+    :hasElectricCharge 0.6666667 ;
+    :hasMassMeVc2 172500.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:UpQuark a :Quark,
+        :UpQuarkType ;
+    rdfs:label "Up quark"@en ;
+    :hasAntiparticle :AntiUpQuark ;
+    :hasElectricCharge 0.6666667 ;
+    :hasMassMeVc2 2.2 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:WMinusBoson a :GaugeBoson ;
+    rdfs:label "W minus boson"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 80377.0 ;
+    :hasSpin 1.0 ;
+    :massValueStatus "approximate reference value" .
+
+:WPlusBoson a :GaugeBoson ;
+    rdfs:label "W plus boson"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 80377.0 ;
+    :hasSpin 1.0 ;
+    :massValueStatus "approximate reference value" .
+
+:Z0Boson a :GaugeBoson ;
+    rdfs:label "Z boson"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 91187.6 ;
+    :hasSpin 1.0 ;
+    :massValueStatus "approximate reference value" .
+
+:hasAntiparticle a owl:ObjectProperty ;
+    rdfs:label "has antiparticle"@en ;
+    rdfs:domain :Particle ;
+    rdfs:range :Particle ;
+    owl:inverseOf :isAntiparticleOf .
+
+:hasAtom a owl:ObjectProperty ;
+    rdfs:label "has atom"@en ;
+    rdfs:comment "Relates a chemical element to an example atom of that element."@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:range :Atom ;
+    owl:inverseOf :atomOfElement .
+
+:hasAtomicNumber a owl:DatatypeProperty ;
+    rdfs:label "has atomic number"@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:range xsd:positiveInteger .
+
+:hasElectricCharge a owl:DatatypeProperty ;
+    rdfs:label "has electric charge"@en ;
+    rdfs:comment "Electric charge in units of the elementary charge e."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:hasMassMeVc2 a owl:DatatypeProperty ;
+    rdfs:label "has mass (MeV/c²)"@en ;
+    rdfs:comment "Approximate rest mass in MeV/c². Values should be interpreted with the caveats in the ontology description."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:hasMassNumber a owl:DatatypeProperty ;
+    rdfs:label "has mass number"@en ;
+    rdfs:comment "Mass number A = proton number Z + neutron number N."@en ;
+    rdfs:domain :Isotope ;
+    rdfs:range xsd:positiveInteger .
+
+:hasMassUpperLimitMeVc2 a owl:DatatypeProperty ;
+    rdfs:label "has mass upper limit (MeV/c²)"@en ;
+    rdfs:comment "An upper bound, not a measured or exact mass."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:hasNeutronNumber a owl:DatatypeProperty ;
+    rdfs:label "has neutron number"@en ;
+    rdfs:domain :AtomicNucleus ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:hasProtonNumber a owl:DatatypeProperty ;
+    rdfs:label "has proton number"@en ;
+    rdfs:domain :AtomicNucleus ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:hasSpin a owl:DatatypeProperty ;
+    rdfs:label "has spin"@en ;
+    rdfs:comment "Spin quantum number."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:massValueStatus a owl:DatatypeProperty ;
+    rdfs:label "mass value status"@en ;
+    rdfs:comment "Indicates whether a mass value is approximate, measured, or an upper limit. Do not interpret approximate educational values as precision measurements."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:string .
+
+:Beryllium a :ChemicalElement ;
+    rdfs:label "Beryllium"@en ;
+    :hasAtomicNumber 4 ;
+    :hasIsotope :Beryllium9 .
+
+:Beryllium9 a :Isotope ;
+    rdfs:label "Beryllium-9"@en ;
+    :hasIsotopeNucleus :Beryllium9Nucleus ;
+    :hasMassNumber 9 ;
+    :isotopeOf :Beryllium .
+
+:Beryllium9Nucleus a :AtomicNucleus,
+        :Beryllium9NucleusType ;
+    rdfs:label "Beryllium-9 nucleus"@en ;
+    :hasNeutronNumber 5 ;
+    :hasProtonNumber 4 .
+
+:Beryllium9NucleusType a owl:Class ;
+    rdfs:label "Beryllium-9 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Beryllium-9 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "4"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "5"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :Boron11NucleusType,
+        :Carbon12NucleusType,
+        :DownQuarkType,
+        :ElectronType,
+        :Fluorine19NucleusType,
+        :Helium4NucleusType,
+        :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Boron a :ChemicalElement ;
+    rdfs:label "Boron"@en ;
+    :hasAtomicNumber 5 ;
+    :hasIsotope :Boron11 .
+
+:Boron11 a :Isotope ;
+    rdfs:label "Boron-11"@en ;
+    :hasIsotopeNucleus :Boron11Nucleus ;
+    :hasMassNumber 11 ;
+    :isotopeOf :Boron .
+
+:Boron11Nucleus a :AtomicNucleus,
+        :Boron11NucleusType ;
+    rdfs:label "Boron-11 nucleus"@en ;
+    :hasNeutronNumber 6 ;
+    :hasProtonNumber 5 .
+
+:Carbon a :ChemicalElement ;
+    rdfs:label "Carbon"@en ;
+    :hasAtomicNumber 6 ;
+    :hasIsotope :Carbon12 .
+
+:Carbon12 a :Isotope ;
+    rdfs:label "Carbon-12"@en ;
+    :hasIsotopeNucleus :Carbon12Nucleus ;
+    :hasMassNumber 12 ;
+    :isotopeOf :Carbon .
+
+:Carbon12Nucleus a :AtomicNucleus,
+        :Carbon12NucleusType ;
+    rdfs:label "Carbon-12 nucleus"@en ;
+    :hasNeutronNumber 6 ;
+    :hasProtonNumber 6 .
+
+:Fluorine a :ChemicalElement ;
+    rdfs:label "Fluorine"@en ;
+    :hasAtomicNumber 9 ;
+    :hasIsotope :Fluorine19 .
+
+:Fluorine19 a :Isotope ;
+    rdfs:label "Fluorine-19"@en ;
+    :hasIsotopeNucleus :Fluorine19Nucleus ;
+    :hasMassNumber 19 ;
+    :isotopeOf :Fluorine .
+
+:Fluorine19Nucleus a :AtomicNucleus,
+        :Fluorine19NucleusType ;
+    rdfs:label "Fluorine-19 nucleus"@en ;
+    :hasNeutronNumber 10 ;
+    :hasProtonNumber 9 .
+
+:Helium4 a :Isotope ;
+    rdfs:label "Helium-4"@en ;
+    :hasIsotopeNucleus :Helium4Nucleus ;
+    :hasMassNumber 4 ;
+    :isotopeOf :Helium .
+
+:HeliumAtom a :Atom,
+        :HeliumAtomType ;
+    rdfs:label "Helium-4 atom"@en ;
+    :atomOfElement :Helium ;
+    :hasNucleus :Helium4Nucleus .
+
+:Hydrogen1 a :Isotope ;
+    rdfs:label "Hydrogen-1 (protium)"@en ;
+    :hasIsotopeNucleus :Hydrogen1Nucleus ;
+    :hasMassNumber 1 ;
+    :isotopeOf :Hydrogen .
+
+:HydrogenAtom a :Atom,
+        :HydrogenAtomType ;
+    rdfs:label "Hydrogen-1 atom"@en ;
+    :atomOfElement :Hydrogen ;
+    :hasNucleus :Hydrogen1Nucleus .
+
+:Lithium a :ChemicalElement ;
+    rdfs:label "Lithium"@en ;
+    :hasAtomicNumber 3 ;
+    :hasIsotope :Lithium7 .
+
+:Lithium7 a :Isotope ;
+    rdfs:label "Lithium-7"@en ;
+    :hasIsotopeNucleus :Lithium7Nucleus ;
+    :hasMassNumber 7 ;
+    :isotopeOf :Lithium .
+
+:Lithium7Nucleus a :AtomicNucleus,
+        :Lithium7NucleusType ;
+    rdfs:label "Lithium-7 nucleus"@en ;
+    :hasNeutronNumber 4 ;
+    :hasProtonNumber 3 .
+
+:Meson a owl:Class ;
+    rdfs:label "Meson"@en ;
+    rdfs:comment "A hadron whose valence-quark model contains a quark and an antiquark."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :Particle ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :Particle ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        :Hadron .
+
+:Neon a :ChemicalElement ;
+    rdfs:label "Neon"@en ;
+    :hasAtomicNumber 10 ;
+    :hasIsotope :Neon20 .
+
+:Neon20 a :Isotope ;
+    rdfs:label "Neon-20"@en ;
+    :hasIsotopeNucleus :Neon20Nucleus ;
+    :hasMassNumber 20 ;
+    :isotopeOf :Neon .
+
+:Neon20Nucleus a :AtomicNucleus,
+        :Neon20NucleusType ;
+    rdfs:label "Neon-20 nucleus"@en ;
+    :hasNeutronNumber 10 ;
+    :hasProtonNumber 10 .
+
+:Nitrogen a :ChemicalElement ;
+    rdfs:label "Nitrogen"@en ;
+    :hasAtomicNumber 7 ;
+    :hasIsotope :Nitrogen14 .
+
+:Nitrogen14 a :Isotope ;
+    rdfs:label "Nitrogen-14"@en ;
+    :hasIsotopeNucleus :Nitrogen14Nucleus ;
+    :hasMassNumber 14 ;
+    :isotopeOf :Nitrogen .
+
+:Nitrogen14Nucleus a :AtomicNucleus,
+        :Nitrogen14NucleusType ;
+    rdfs:label "Nitrogen-14 nucleus"@en ;
+    :hasNeutronNumber 7 ;
+    :hasProtonNumber 7 .
+
+:Oxygen a :ChemicalElement ;
+    rdfs:label "Oxygen"@en ;
+    :hasAtomicNumber 8 ;
+    :hasIsotope :Oxygen16 .
+
+:Oxygen16 a :Isotope ;
+    rdfs:label "Oxygen-16"@en ;
+    :hasIsotopeNucleus :Oxygen16Nucleus ;
+    :hasMassNumber 16 ;
+    :isotopeOf :Oxygen .
+
+:Oxygen16Nucleus a :AtomicNucleus,
+        :Oxygen16NucleusType ;
+    rdfs:label "Oxygen-16 nucleus"@en ;
+    :hasNeutronNumber 8 ;
+    :hasProtonNumber 8 .
+
+:atomOfElement a owl:ObjectProperty ;
+    rdfs:label "atom of element"@en ;
+    rdfs:domain :Atom ;
+    rdfs:range :ChemicalElement .
+
+:hasIsotope a owl:ObjectProperty ;
+    rdfs:label "has isotope"@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:range :Isotope ;
+    owl:inverseOf :isotopeOf .
+
+:hasIsotopeNucleus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has isotope nucleus"@en ;
+    rdfs:domain :Isotope ;
+    rdfs:range :AtomicNucleus .
+
+:hasNucleus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has nucleus"@en ;
+    rdfs:domain :Atom ;
+    rdfs:range :AtomicNucleus .
+
+:isAntiparticleOf a owl:ObjectProperty ;
+    rdfs:label "is antiparticle of"@en ;
+    rdfs:domain :Particle ;
+    rdfs:range :Particle .
+
+:Boron11NucleusType a owl:Class ;
+    rdfs:label "Boron-11 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Boron-11 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "6"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "5"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :Carbon12NucleusType,
+        :DownQuarkType,
+        :ElectronType,
+        :Fluorine19NucleusType,
+        :Helium4NucleusType,
+        :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Fermion a owl:Class ;
+    rdfs:label "Fermion"@en ;
+    rdfs:comment "A fundamental particle with half-integer spin."@en ;
+    rdfs:subClassOf :FundamentalParticle ;
+    owl:disjointWith :Boson .
+
+:Hadron a owl:Class ;
+    rdfs:label "Hadron"@en ;
+    rdfs:subClassOf :CompositeParticle .
+
+:Helium a :ChemicalElement ;
+    rdfs:label "Helium"@en ;
+    :hasAtom :HeliumAtom ;
+    :hasAtomicNumber 2 ;
+    :hasIsotope :Helium4 .
+
+:Helium4Nucleus a :AtomicNucleus,
+        :Helium4NucleusType ;
+    rdfs:label "Helium-4 nucleus"@en ;
+    :hasNeutronNumber 2 ;
+    :hasProtonNumber 2 .
+
+:Hydrogen a :ChemicalElement ;
+    rdfs:label "Hydrogen"@en ;
+    :hasAtom :HydrogenAtom ;
+    :hasAtomicNumber 1 ;
+    :hasIsotope :Hydrogen1 .
+
+:Hydrogen1Nucleus a :AtomicNucleus,
+        :Hydrogen1NucleusType ;
+    rdfs:label "Hydrogen-1 nucleus"@en ;
+    :hasNeutronNumber 0 ;
+    :hasProtonNumber 1 .
+
+:ScalarBoson a owl:Class ;
+    rdfs:label "Scalar boson"@en ;
+    rdfs:subClassOf :Boson .
+
+:isotopeOf a owl:ObjectProperty ;
+    rdfs:label "isotope of"@en ;
+    rdfs:domain :Isotope ;
+    rdfs:range :ChemicalElement .
+
+:Boson a owl:Class ;
+    rdfs:label "Boson"@en ;
+    rdfs:comment "A fundamental particle with integer spin."@en ;
+    rdfs:subClassOf :FundamentalParticle .
+
+:Carbon12NucleusType a owl:Class ;
+    rdfs:label "Carbon-12 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Carbon-12 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "6"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "6"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :DownQuarkType,
+        :ElectronType,
+        :Fluorine19NucleusType,
+        :Helium4NucleusType,
+        :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:FundamentalParticle a owl:Class ;
+    rdfs:label "Fundamental particle"@en ;
+    rdfs:subClassOf :Particle ;
+    owl:disjointWith :CompositeParticle .
+
+:Baryon a owl:Class ;
+    rdfs:label "Baryon"@en ;
+    rdfs:comment "A hadron whose valence-quark model contains three quarks."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :Quark ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "3"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :Quark ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "3"^^xsd:nonNegativeInteger ],
+        :Hadron ;
+    owl:disjointWith :Meson .
+
+:CompositeParticle a owl:Class ;
+    rdfs:label "Composite particle"@en ;
+    rdfs:subClassOf :Particle .
+
+:GaugeBoson a owl:Class ;
+    rdfs:label "Gauge boson"@en ;
+    rdfs:subClassOf :Boson ;
+    owl:disjointWith :ScalarBoson .
+
+:Fluorine19NucleusType a owl:Class ;
+    rdfs:label "Fluorine-19 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Fluorine-19 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "10"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "9"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :Helium4NucleusType,
+        :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Atom a owl:Class ;
+    rdfs:label "Atom"@en ;
+    rdfs:comment "An electrically neutral or ionized atomic system consisting of a nucleus and electrons. This ontology's example atoms are neutral."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :AtomicNucleus ;
+            owl:onProperty :hasNucleus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        :CompositeParticle .
+
+:DownQuarkType a owl:Class ;
+    rdfs:label "Down quark type"@en ;
+    rdfs:comment "Class of entities represented by Down quark. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf :Quark ;
+    owl:disjointWith :ElectronType,
+        :Fluorine19NucleusType,
+        :Helium4NucleusType,
+        :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:HeliumAtomType a owl:Class ;
+    rdfs:label "Helium-4 atom type"@en ;
+    rdfs:comment "Class of entities represented by Helium-4 atom. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :Helium4NucleusType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :ElectronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Helium4NucleusType :ElectronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        :Atom ;
+    owl:disjointWith :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Lepton a owl:Class ;
+    rdfs:label "Lepton"@en ;
+    rdfs:subClassOf :Fermion .
+
+:ElectronType a owl:Class ;
+    rdfs:label "Electron type"@en ;
+    rdfs:comment "Class of entities represented by Electron. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf :Lepton ;
+    owl:disjointWith :Fluorine19NucleusType,
+        :Helium4NucleusType,
+        :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Helium4NucleusType a owl:Class ;
+    rdfs:label "Helium-4 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Helium-4 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :HeliumAtomType,
+        :Hydrogen1NucleusType,
+        :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:HydrogenAtomType a owl:Class ;
+    rdfs:label "Hydrogen-1 atom type"@en ;
+    rdfs:comment "Class of entities represented by Hydrogen-1 atom. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Hydrogen1NucleusType :ElectronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :Hydrogen1NucleusType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :ElectronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        :Atom ;
+    owl:disjointWith :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Quark a owl:Class ;
+    rdfs:label "Quark"@en ;
+    rdfs:subClassOf :Fermion ;
+    owl:disjointWith :Lepton .
+
+:Hydrogen1NucleusType a owl:Class ;
+    rdfs:label "Hydrogen-1 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Hydrogen-1 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType ) ] ;
+            owl:onProperty :hasConstituent ],
+        :AtomicNucleus ;
+    owl:disjointWith :HydrogenAtomType,
+        :Lithium7NucleusType,
+        :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Lithium7NucleusType a owl:Class ;
+    rdfs:label "Lithium-7 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Lithium-7 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "3"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "4"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :Neon20NucleusType,
+        :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Neon20NucleusType a owl:Class ;
+    rdfs:label "Neon-20 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Neon-20 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "10"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "10"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :NeutronType,
+        :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Nitrogen14NucleusType a owl:Class ;
+    rdfs:label "Nitrogen-14 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Nitrogen-14 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "7"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "7"^^xsd:nonNegativeInteger ],
+        :AtomicNucleus ;
+    owl:disjointWith :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:Particle a owl:Class ;
+    rdfs:label "Particle"@en ;
+    rdfs:comment "A fundamental or composite physical particle in the scope of this ontology."@en .
+
+:Isotope a owl:Class ;
+    rdfs:label "Isotope"@en ;
+    rdfs:comment "A nuclide characterized by a particular number of protons and neutrons, belonging to a chemical element."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :ChemicalElement ;
+            owl:onProperty :isotopeOf ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :AtomicNucleus ;
+            owl:onProperty :hasIsotopeNucleus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+:Oxygen16NucleusType a owl:Class ;
+    rdfs:label "Oxygen-16 nucleus type"@en ;
+    rdfs:comment "Class of entities represented by Oxygen-16 nucleus. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :NeutronType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "8"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :ProtonType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "8"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :ProtonType :NeutronType ) ] ;
+            owl:onProperty :hasConstituent ],
+        :AtomicNucleus ;
+    owl:disjointWith :ProtonType,
+        :UpQuarkType .
+
+:ChemicalElement a owl:Class ;
+    rdfs:label "Chemical element"@en ;
+    rdfs:comment "A type of atom defined by its proton number (atomic number)."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hasIsotope ;
+            owl:someValuesFrom :Isotope ] .
+
+:UpQuarkType a owl:Class ;
+    rdfs:label "Up quark type"@en ;
+    rdfs:comment "Class of entities represented by Up quark. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf :Quark .
+
+:AtomicNucleus a owl:Class ;
+    rdfs:label "Atomic nucleus"@en ;
+    rdfs:subClassOf :CompositeParticle ;
+    owl:disjointWith :Atom .
+
+:NeutronType a owl:Class ;
+    rdfs:label "Neutron type"@en ;
+    rdfs:comment "Class of entities represented by Neutron. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :UpQuarkType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :UpQuarkType :DownQuarkType ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :DownQuarkType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        :Baryon ;
+    owl:disjointWith :Nitrogen14NucleusType,
+        :Oxygen16NucleusType,
+        :ProtonType,
+        :UpQuarkType .
+
+:ProtonType a owl:Class ;
+    rdfs:label "Proton type"@en ;
+    rdfs:comment "Class of entities represented by Proton. Its composition is defined by OWL 2 DL restrictions generated from composition.json."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :DownQuarkType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :UpQuarkType ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :UpQuarkType :DownQuarkType ) ] ;
+            owl:onProperty :hasConstituent ],
+        :Baryon ;
+    owl:disjointWith :UpQuarkType .
+
+:hasConstituent a owl:ObjectProperty ;
+    rdfs:label "has constituent"@en ;
+    rdfs:comment "Relates a composite particle, atomic nucleus or atom to the types of entities that constitute it. Quantities are expressed through OWL 2 DL qualified-cardinality restrictions."@en ;
+    rdfs:domain :CompositeParticle ;
+    rdfs:range :Particle .
+

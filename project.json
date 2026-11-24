@@ -1,0 +1,9 @@
+{
+  "base_iri": "http://example.org/particle-element-ontology#",
+  "ontology_iri": "http://example.org/particle-element-ontology",
+  "version": "2.0",
+  "label": "Particle and Chemical Element Ontology",
+  "description": "A data-driven ontology of selected particles, chemical elements, isotopes, nuclei and atoms.",
+  "composition_property": "hasConstituent",
+  "species_class_suffix": "Type"
+}
