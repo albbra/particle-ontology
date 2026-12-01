@@ -54,22 +54,14 @@
     "HeliumAtom": {
       "Helium4Nucleus": 1,
       "Electron": 2
-    }
-  },
-  "class_restrictions": [
-    {
-      "class": "Baryon",
-      "property": "hasConstituent",
-      "kind": "qualified_exact",
-      "quantity": 3,
-      "filler": "Quark"
     },
-    {
-      "class": "Meson",
-      "property": "hasConstituent",
-      "kind": "qualified_exact",
-      "quantity": 2,
-      "filler": "Particle"
+    "Antiproton": {
+      "AntiUpQuark": 2,
+      "AntiDownQuark": 1
+    },
+    "Antineutron": {
+      "AntiUpQuark": 1,
+      "AntiDownQuark": 2
     }
-  ]
+  }
 }

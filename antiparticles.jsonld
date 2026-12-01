@@ -1,0 +1,547 @@
+[
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiUpQuark",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antiquark"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#UpQuark"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "-0.6666667"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "2.2"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Up antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiDownQuark",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antiquark"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#DownQuark"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.3333333"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "4.7"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Down antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiStrangeQuark",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antiquark"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#StrangeQuark"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.3333333"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "93.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Strange antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiCharmQuark",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antiquark"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#CharmQuark"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "-0.6666667"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1270.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Charm antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiBottomQuark",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antiquark"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#BottomQuark"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.3333333"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "4180.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Bottom antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiTopQuark",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antiquark"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#TopQuark"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "-0.6666667"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "172500.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Top antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Positron",
+    "@type": [
+      "http://example.org/particle-element-ontology#Lepton"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Electron"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.510999"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Positron"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#ElectronAntineutrino",
+    "@type": [
+      "http://example.org/particle-element-ontology#Lepton"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#ElectronNeutrino"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Electron antineutrino"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#MuonAntineutrino",
+    "@type": [
+      "http://example.org/particle-element-ontology#Lepton"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#MuonNeutrino"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Muon antineutrino"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#TauAntineutrino",
+    "@type": [
+      "http://example.org/particle-element-ontology#Lepton"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#TauNeutrino"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Tau antineutrino"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Antiproton",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antibaryon"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Proton"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "-1.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "938.272"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Antiproton"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Antineutron",
+    "@type": [
+      "http://example.org/particle-element-ontology#Antibaryon"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Neutron"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "939.565"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Antineutron"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiMuon",
+    "@type": [
+      "http://example.org/particle-element-ontology#Lepton"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Muon"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "105.658"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Antimuon"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#AntiTau",
+    "@type": [
+      "http://example.org/particle-element-ontology#Lepton"
+    ],
+    "http://example.org/particle-element-ontology#isAntiparticleOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Tau"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasElectricCharge": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1.0"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasMassMeVc2": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "1776.86"
+      }
+    ],
+    "http://example.org/particle-element-ontology#hasSpin": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal",
+        "@value": "0.5"
+      }
+    ],
+    "http://example.org/particle-element-ontology#massValueStatus": [
+      {
+        "@value": "approximate reference value"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Antitau"
+      }
+    ]
+  }
+]

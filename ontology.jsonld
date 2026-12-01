@@ -12,7 +12,10 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://example.org/particle-element-ontology#Boson"
+        "@id": "http://example.org/particle-element-ontology#FundamentalParticle"
+      },
+      {
+        "@id": "_:stats_scalarboson_bosonic"
       }
     ]
   },
@@ -41,7 +44,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasAtomicNumber",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -71,14 +75,17 @@
         "@value": "Gauge boson"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://example.org/particle-element-ontology#Boson"
-      }
-    ],
     "http://www.w3.org/2002/07/owl#disjointWith": [
       {
         "@id": "http://example.org/particle-element-ontology#ScalarBoson"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#FundamentalParticle"
+      },
+      {
+        "@id": "_:stats_gaugeboson_bosonic"
       }
     ]
   },
@@ -107,7 +114,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#massValueStatus",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
@@ -135,7 +143,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasMassNumber",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
@@ -233,7 +242,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasProtonNumber",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -303,7 +313,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#isAntiparticleOf",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -325,7 +336,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#isotopeOf",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -386,7 +398,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasAntiparticle",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -433,6 +446,14 @@
       {
         "@language": "en",
         "@value": "Scientific source data is maintained in modular JSON-LD files; composition quantities are maintained in composition.json and converted to OWL 2 DL qualified-cardinality restrictions."
+      },
+      {
+        "@language": "en",
+        "@value": "Fundamental versus composite structure is modeled separately from fermionic versus bosonic statistics using hasParticleStatistics and the ParticleStatistics value individuals."
+      },
+      {
+        "@language": "en",
+        "@value": "Antiparticle membership is inferred from isAntiparticleOf relationships; self-conjugate particles are flagged with isSelfConjugate."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -443,14 +464,15 @@
     ],
     "http://www.w3.org/2002/07/owl#versionInfo": [
       {
-        "@value": "5.0 - modular JSON-LD source and OWL 2 DL quantity composition"
+        "@value": "2.3 - single structural hierarchy with separate particle-statistics classification"
       }
     ]
   },
   {
     "@id": "http://example.org/particle-element-ontology#hasMassMeVc2",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
@@ -488,12 +510,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://example.org/particle-element-ontology#Fermion"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#disjointWith": [
-      {
-        "@id": "http://example.org/particle-element-ontology#Lepton"
+        "@id": "http://example.org/particle-element-ontology#QuarkLikeParticle"
       }
     ]
   },
@@ -510,7 +527,10 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://example.org/particle-element-ontology#Fermion"
+        "@id": "http://example.org/particle-element-ontology#FundamentalParticle"
+      },
+      {
+        "@id": "_:stats_lepton_fermionic"
       }
     ]
   },
@@ -535,7 +555,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasSpin",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
@@ -608,7 +629,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "A fundamental particle with the corresponding opposite additive quantum numbers to its particle counterpart."
+        "@value": "A particle corresponding to another particle, with the opposite values of applicable additive quantum numbers. Antiparticles may be fundamental or composite particles."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -619,7 +640,20 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "http://example.org/particle-element-ontology#FundamentalParticle"
+        "@id": "http://example.org/particle-element-ontology#Particle"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#equivalentClass": [
+      {
+        "@type": [
+          "http://www.w3.org/2002/07/owl#Restriction"
+        ],
+        "http://www.w3.org/2002/07/owl#onProperty": {
+          "@id": "http://example.org/particle-element-ontology#isAntiparticleOf"
+        },
+        "http://www.w3.org/2002/07/owl#someValuesFrom": {
+          "@id": "http://example.org/particle-element-ontology#Particle"
+        }
       }
     ]
   },
@@ -684,32 +718,10 @@
     ]
   },
   {
-    "@id": "http://example.org/particle-element-ontology#Boson",
-    "@type": [
-      "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "A fundamental particle with integer spin."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Boson"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
-      {
-        "@id": "http://example.org/particle-element-ontology#FundamentalParticle"
-      }
-    ]
-  },
-  {
     "@id": "http://example.org/particle-element-ontology#hasElectricCharge",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
@@ -757,11 +769,20 @@
       },
       {
         "@id": "http://example.org/particle-element-ontology#Hadron"
+      },
+      {
+        "@id": "_:fix_baryon_only_quarks"
+      },
+      {
+        "@id": "_:stats_baryon_fermionic"
       }
     ],
     "http://www.w3.org/2002/07/owl#disjointWith": [
       {
         "@id": "http://example.org/particle-element-ontology#Meson"
+      },
+      {
+        "@id": "http://example.org/particle-element-ontology#Antibaryon"
       }
     ]
   },
@@ -818,7 +839,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasNeutronNumber",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -840,7 +862,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#hasMassUpperLimitMeVc2",
     "@type": [
-      "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
@@ -884,10 +907,24 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "_:n412be351de5244cdb3dd61d98689381eb7"
+        "@id": "http://example.org/particle-element-ontology#Hadron"
       },
       {
-        "@id": "http://example.org/particle-element-ontology#Hadron"
+        "@id": "_:fix_meson_exactly_one_quark"
+      },
+      {
+        "@id": "_:fix_meson_exactly_one_antiquark"
+      },
+      {
+        "@id": "_:fix_meson_only_quark_or_antiquark"
+      },
+      {
+        "@id": "_:stats_meson_bosonic"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#disjointWith": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Antibaryon"
       }
     ]
   },
@@ -916,7 +953,8 @@
   {
     "@id": "http://example.org/particle-element-ontology#atomOfElement",
     "@type": [
-      "http://www.w3.org/2002/07/owl#ObjectProperty"
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
@@ -956,6 +994,11 @@
       {
         "@id": "http://example.org/particle-element-ontology#AtomicNucleus"
       }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
     ]
   },
   {
@@ -976,31 +1019,461 @@
     ]
   },
   {
-    "@id": "http://example.org/particle-element-ontology#Fermion",
+    "@id": "http://example.org/particle-element-ontology#QuarkLikeParticle",
     "@type": [
       "http://www.w3.org/2002/07/owl#Class"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "A fundamental particle with half-integer spin."
-      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Fermion"
+        "@value": "Quark-like particle"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A fermionic particle carrying colour charge, represented here as a quark or antiquark."
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#disjointWith": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Lepton"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
         "@id": "http://example.org/particle-element-ontology#FundamentalParticle"
+      },
+      {
+        "@id": "_:stats_quarklike_fermionic"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Antiquark",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Antiquark"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The antiparticle counterpart of a quark, with the corresponding opposite additive quantum numbers."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#QuarkLikeParticle"
       }
     ],
     "http://www.w3.org/2002/07/owl#disjointWith": [
       {
-        "@id": "http://example.org/particle-element-ontology#Boson"
+        "@id": "http://example.org/particle-element-ontology#Quark"
       }
     ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Antibaryon",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Antibaryon"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "A hadron with baryon number −1 whose valence composition contains three antiquarks."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Hadron"
+      },
+      {
+        "@id": "_:fix_antibaryon_exact_three_antiquarks"
+      },
+      {
+        "@id": "_:fix_antibaryon_only_antiquarks"
+      },
+      {
+        "@id": "_:stats_antibaryon_fermionic"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#disjointWith": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Baryon"
+      },
+      {
+        "@id": "http://example.org/particle-element-ontology#Meson"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_baryon_only_quarks",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Quark"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_antibaryon_exact_three_antiquarks",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#qualifiedCardinality": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "@value": "3"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onClass": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_antibaryon_only_antiquarks",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_meson_exactly_one_quark",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#qualifiedCardinality": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "@value": "1"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onClass": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Quark"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_meson_exactly_one_antiquark",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#qualifiedCardinality": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+        "@value": "1"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#onClass": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Antiquark"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_meson_only_quark_or_antiquark",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": [
+      {
+        "@id": "http://example.org/particle-element-ontology#hasConstituent"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#allValuesFrom": [
+      {
+        "@id": "_:fix_meson_quark_union"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_meson_quark_union",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2002/07/owl#unionOf": [
+      {
+        "@id": "_:fix_meson_quark_list_1"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_meson_quark_list_1",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Quark"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+      {
+        "@id": "_:fix_meson_quark_list_2"
+      }
+    ]
+  },
+  {
+    "@id": "_:fix_meson_quark_list_2",
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#first": [
+      {
+        "@id": "http://example.org/particle-element-ontology#Antiquark"
+      }
+    ],
+    "http://www.w3.org/1999/02/22-rdf-syntax-ns#rest": [
+      {
+        "@id": "http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"
+      }
+    ]
+  },
+  {
+    "@id": "_:stats_quarklike_fermionic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Fermionic"
+    }
+  },
+  {
+    "@id": "_:stats_lepton_fermionic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Fermionic"
+    }
+  },
+  {
+    "@id": "_:stats_baryon_fermionic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Fermionic"
+    }
+  },
+  {
+    "@id": "_:stats_antibaryon_fermionic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Fermionic"
+    }
+  },
+  {
+    "@id": "_:stats_meson_bosonic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Bosonic"
+    }
+  },
+  {
+    "@id": "_:stats_gaugeboson_bosonic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Bosonic"
+    }
+  },
+  {
+    "@id": "_:stats_scalarboson_bosonic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Restriction"
+    ],
+    "http://www.w3.org/2002/07/owl#onProperty": {
+      "@id": "http://example.org/particle-element-ontology#hasParticleStatistics"
+    },
+    "http://www.w3.org/2002/07/owl#hasValue": {
+      "@id": "http://example.org/particle-element-ontology#Bosonic"
+    }
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#ParticleStatistics",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Class"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Particle statistics"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The quantum-statistical classification of a particle: fermionic or bosonic. This is independent of whether the particle is fundamental or composite."
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#equivalentClass": {
+      "@type": [
+        "http://www.w3.org/2002/07/owl#Class"
+      ],
+      "http://www.w3.org/2002/07/owl#oneOf": {
+        "@list": [
+          {
+            "@id": "http://example.org/particle-element-ontology#Fermionic"
+          },
+          {
+            "@id": "http://example.org/particle-element-ontology#Bosonic"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Fermionic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#NamedIndividual",
+      "http://example.org/particle-element-ontology#ParticleStatistics"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Fermionic"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Statistics obeying Fermi–Dirac statistics; associated with half-integer spin."
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#differentFrom": {
+      "@id": "http://example.org/particle-element-ontology#Bosonic"
+    }
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#Bosonic",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#NamedIndividual",
+      "http://example.org/particle-element-ontology#ParticleStatistics"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Bosonic"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Statistics obeying Bose–Einstein statistics; associated with integer spin."
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#hasParticleStatistics",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#ObjectProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "has particle statistics"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Links a particle to its fermionic or bosonic statistical classification. It is independent of the structural fundamental/composite hierarchy."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": {
+      "@id": "http://example.org/particle-element-ontology#Particle"
+    },
+    "http://www.w3.org/2000/01/rdf-schema#range": {
+      "@id": "http://example.org/particle-element-ontology#ParticleStatistics"
+    }
+  },
+  {
+    "@id": "http://example.org/particle-element-ontology#isSelfConjugate",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#DatatypeProperty",
+      "http://www.w3.org/2002/07/owl#FunctionalProperty"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "is self-conjugate"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "True when a particle is identical to its own antiparticle. This flag is kept distinct from the directed isAntiparticleOf relation used for distinct particle/antiparticle individuals."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": {
+      "@id": "http://example.org/particle-element-ontology#Particle"
+    },
+    "http://www.w3.org/2000/01/rdf-schema#range": {
+      "@id": "http://www.w3.org/2001/XMLSchema#boolean"
+    }
   }
 ]
