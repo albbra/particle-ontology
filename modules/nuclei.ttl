@@ -1,0 +1,56 @@
+# Atomic nucleus module: selected nuclei and proton/neutron counts.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Beryllium9Nucleus a :AtomicNucleus ;
+    rdfs:label "Beryllium-9 nucleus"@en ;
+    :hasNeutronNumber 5 ;
+    :hasProtonNumber 4 .
+
+:Boron11Nucleus a :AtomicNucleus ;
+    rdfs:label "Boron-11 nucleus"@en ;
+    :hasNeutronNumber 6 ;
+    :hasProtonNumber 5 .
+
+:Carbon12Nucleus a :AtomicNucleus ;
+    rdfs:label "Carbon-12 nucleus"@en ;
+    :hasNeutronNumber 6 ;
+    :hasProtonNumber 6 .
+
+:Fluorine19Nucleus a :AtomicNucleus ;
+    rdfs:label "Fluorine-19 nucleus"@en ;
+    :hasNeutronNumber 10 ;
+    :hasProtonNumber 9 .
+
+:Helium4Nucleus a :AtomicNucleus ;
+    rdfs:label "Helium-4 nucleus"@en ;
+    :hasNeutronNumber 2 ;
+    :hasProtonNumber 2 .
+
+:Hydrogen1Nucleus a :AtomicNucleus ;
+    rdfs:label "Hydrogen-1 nucleus"@en ;
+    :hasNeutronNumber 0 ;
+    :hasProtonNumber 1 .
+
+:Lithium7Nucleus a :AtomicNucleus ;
+    rdfs:label "Lithium-7 nucleus"@en ;
+    :hasNeutronNumber 4 ;
+    :hasProtonNumber 3 .
+
+:Neon20Nucleus a :AtomicNucleus ;
+    rdfs:label "Neon-20 nucleus"@en ;
+    :hasNeutronNumber 10 ;
+    :hasProtonNumber 10 .
+
+:Nitrogen14Nucleus a :AtomicNucleus ;
+    rdfs:label "Nitrogen-14 nucleus"@en ;
+    :hasNeutronNumber 7 ;
+    :hasProtonNumber 7 .
+
+:Oxygen16Nucleus a :AtomicNucleus ;
+    rdfs:label "Oxygen-16 nucleus"@en ;
+    :hasNeutronNumber 8 ;
+    :hasProtonNumber 8 .
+

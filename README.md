@@ -1,28 +1,27 @@
-# Particle and Chemical Element Ontology — Project v2
+# Particle and Chemical Element Ontology
 
-A modular, JSON/JSON-LD-driven project that generates a Turtle ontology using OWL constructs intended for the OWL 2 DL profile.
+The ontology describes selected elementary particles, composite particles, antiparticles, chemical elements, isotopes, nuclei and atoms. The structural particle hierarchy is separate from the fermionic/bosonic statistics classification.
 
-## Project contents
+## Source layout
 
-- `project.json` — ontology IRI, version, metadata and generator settings.
-- `CHANGELOG.md` — summary of modelling and generator changes.
-- `VALIDATION_REPORT.md` — checks performed on the regenerated example output and remaining validation limits.
-- `ontology.jsonld` — ontology vocabulary: classes, class hierarchy, object/data properties, domains, ranges and logical schema axioms.
-- `particles.jsonld` — particle individuals and their properties.
-- `antiparticles.jsonld` — elementary and composite antiparticle individuals and their properties.
-- `elements.jsonld` — chemical element individuals and properties.
-- `isotopes.jsonld` — isotope individuals and properties.
-- `nuclei.jsonld` — atomic nucleus individuals and properties.
-- `atoms.jsonld` — atom individuals and properties.
-- `composition.json` — composition quantities for named particle, nucleus and atom types.
-- `generate_ontology.py` — generic conversion and validation logic.
-- `requirements.txt` — Python dependencies.
-- `.gitignore` — ignores virtual environments, caches and local build artifacts.
-- `particle_element_ontology_owl2dl_v2.ttl` — generated example output.
+All ontology content is maintained in `modules/` as Turtle (`.ttl`) files:
 
-Scientific facts and schema declarations are stored in the source data files rather than embedded as particle/element definitions in the Python generator.
+| File | Contents |
+|---|---|
+| `modules/ontology.ttl` | Ontology declaration, classes, hierarchy, properties, domains, ranges, disjointness and general logical axioms |
+| `modules/particles.ttl` | Particle individuals and their data/object-property assertions |
+| `modules/antiparticles.ttl` | Antiparticle individuals and counterpart relationships |
+| `modules/elements.ttl` | Chemical element individuals |
+| `modules/isotopes.ttl` | Isotope individuals and isotope/element relationships |
+| `modules/nuclei.ttl` | Atomic nucleus individuals and proton/neutron numbers |
+| `modules/atoms.ttl` | Atom individuals and their element/nucleus relationships |
+| `modules/composition.ttl` | Named composition/type classes and OWL composition restrictions |
 
-## Setup with a virtual environment
+`project.json` contains build metadata only (ontology IRI, base IRI, project identifier and label). It is not a source representation of ontology content.
+
+`generate_ontology.py` merges the eight Turtle modules into one complete ontology. The modules are source fragments and are not linked by `owl:imports`; use the combined output when you need the full ontology in Protégé or a reasoner.
+
+## Setup
 
 Python 3.10 or newer is recommended.
 
@@ -50,96 +49,103 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Generate the ontology
+## Generate the complete ontology
 
-From the project root, with the virtual environment activated:
+Run from the project root:
 
 ```bash
 python generate_ontology.py
 ```
 
-Choose another output path:
+This produces:
+
+```text
+particle_element_ontology_owl2dl_v2.ttl
+```
+
+Choose a different output path:
 
 ```bash
 python generate_ontology.py --output output/particle_ontology.ttl
 ```
 
-Use a different composition file:
+Choose a different project root or module directory:
 
 ```bash
-python generate_ontology.py --composition path/to/composition.json
+python generate_ontology.py --source-dir path/to/project
+python generate_ontology.py --source-dir path/to/project --modules-dir path/to/project/modules
 ```
 
-Use another source directory:
+## Editing the ontology
+
+Edit the relevant `.ttl` file in `modules/`. The source files are normal Turtle and can be edited in any text editor with Turtle syntax highlighting. The file names separate the ontology by topic so that particle data, isotope data and schema axioms are easier to find.
+
+For example, to add a particle individual, edit `modules/particles.ttl`:
+
+```turtle
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:ExampleParticle a :Lepton ;
+    rdfs:label "Example particle"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 .
+```
+
+To edit the schema (classes, properties, domains, ranges or restrictions), use `modules/ontology.ttl`. To edit the composition of an existing type, edit the corresponding OWL restriction in `modules/composition.ttl`.
+
+After editing, regenerate the combined ontology:
 
 ```bash
-python generate_ontology.py --source-dir path/to/source_files
+python generate_ontology.py
 ```
 
-## Editing the source data
+Then open `particle_element_ontology_owl2dl_v2.ttl` in Protégé for the full class hierarchy, inferred views and reasoner checks. Avoid editing the generated combined file as the source of truth: the next build overwrites it from `modules/`.
 
-### Particle, antiparticle, element, isotope, nucleus and atom records
+### Composition modelling
 
-Edit the corresponding JSON-LD file. Each file contains JSON-LD nodes. Preserve the `@id` values' namespace and use classes/properties declared in `ontology.jsonld`.
+Composition is represented directly as OWL 2 DL class restrictions in `modules/composition.ttl`; no JSON composition file or code-generated ontology facts are required. For example, the `ProtonType` class has exactly two `UpQuarkType` constituents and exactly one `DownQuarkType` constituent. Its allowed constituent types are also closed to that set using `owl:allValuesFrom` with an `owl:unionOf` expression.
 
-### Composition
+The general `Baryon`, `Antibaryon` and `Meson` restrictions remain in `modules/ontology.ttl`:
 
-`composition.json` stores parent → constituent → quantity. For example:
+- A baryon has exactly three quark constituents.
+- An antibaryon has exactly three antiquark constituents.
+- A meson has exactly one quark and one antiquark constituent.
 
-```json
-{
-  "compositions": {
-    "Proton": { "UpQuark": 2, "DownQuark": 1 },
-    "Neutron": { "UpQuark": 1, "DownQuark": 2 }
-  }
-}
-```
+No named constituent-occurrence individuals are generated. The required constituents are expressed through OWL restrictions under open-world semantics.
 
-The generator creates corresponding `ProtonType` and `NeutronType` classes and expresses their compositions with OWL 2 DL qualified-cardinality restrictions. It also generates an `allValuesFrom` union restriction to limit the allowed constituent classes. The same mechanism represents antiproton and antineutron valence compositions.
+## Model notes
 
-General class-level particle definitions are maintained once in `ontology.jsonld`: a baryon has exactly three quark constituents, an antibaryon has exactly three antiquark constituents, and a meson has exactly one quark and one antiquark. These class restrictions are deliberately not repeated in `composition.json`.
+### Structural hierarchy
 
-No named `ConstituentOccurrence` individuals are generated. The required constituents are represented as anonymous logical fillers inferred under OWL's open-world semantics.
+The structural branch distinguishes `FundamentalParticle` from `CompositeParticle`. `Hadron` is a composite particle, with `Baryon`, `Antibaryon` and `Meson` below it. `Antibaryon` has `Hadron` as its structural parent; it is not also placed under `Antiparticle` in the class tree.
 
-## Structural classification and particle statistics
+### Particle statistics
 
-The structural hierarchy distinguishes:
+Fermionic versus bosonic statistics are a separate classification dimension. `ParticleStatistics` has the named individuals `Fermionic` and `Bosonic`, connected to particle classes through the functional object property `hasParticleStatistics`. Fundamental and composite particles can therefore receive the appropriate statistics without creating a second structural hierarchy.
 
-- `FundamentalParticle`: `QuarkLikeParticle`, `Lepton`, `GaugeBoson`, and `ScalarBoson`.
-- `CompositeParticle`: `Hadron`, `AtomicNucleus`, and `Atom`.
-- `Hadron`: `Baryon`, `Antibaryon`, and `Meson`.
+### Antiparticles
 
-Fermionic versus bosonic statistics are a separate classification dimension, not another structural class hierarchy. The `ParticleStatistics` class has two named values: `Fermionic` and `Bosonic`. The functional object property `hasParticleStatistics` connects particles to those values.
+`Antiparticle` is a subclass of `Particle` and is defined by the existence of an `isAntiparticleOf` relationship to another `Particle`. Antiparticle membership can therefore be inferred from counterpart links. `Antiquark` remains under `QuarkLikeParticle`, and `Antibaryon` remains under `Hadron`.
 
-The schema assigns fermionic statistics to `QuarkLikeParticle`, `Lepton`, `Baryon`, and `Antibaryon`; it assigns bosonic statistics to `Meson`, `GaugeBoson`, and `ScalarBoson`. Thus both composite and fundamental particles can be classified by statistics without forcing all fermions or bosons under `FundamentalParticle`.
+`isSelfConjugate` is a boolean attribute for particles identical to their own antiparticles. This is separate from `isAntiparticleOf`, which relates distinct particle/antiparticle individuals.
 
-`hasParticleStatistics` is functional because a particle in this model has one statistics classification. `ParticleStatistics` is enumerated by the two declared values, which are explicitly different.
+### Atom and nucleus relationship
 
-## Antiparticle modelling
+`hasNucleus` is a subproperty of `hasConstituent`, so an atom's nucleus relationship is also treated as a constituent relationship.
 
-`Antiparticle` is a subclass of `Particle` and is defined by the existence of an `isAntiparticleOf` relationship to another `Particle`. Antiparticle membership is therefore inferred from counterpart links; the anti-particle individuals do not need an additional asserted `Antiparticle` type.
-
-The structural hierarchy stays separate: `Antibaryon` is under `Hadron`, and `Antiquark` is under `QuarkLikeParticle`. Examples include antiproton/proton, antineutron/neutron, positron/electron, antimuon/muon, antitau/tau, antiquark/quark pairs, antineutrino/neutrino pairs, and the W⁺/W⁻ pair.
-
-`isSelfConjugate` is a boolean attribute for particles identical to their own antiparticles. The supplied examples flag photon, gluon, Z boson, and Higgs boson as self-conjugate. This is separate from the directed `isAntiparticleOf` relation between distinct individuals.
-
-`hasNucleus` is a subproperty of `hasConstituent`, so an atom's explicit nucleus relationship is also treated as a constituent relationship.
-
-## Validation and limitations
+## Validation
 
 The generator:
-- checks that required source files exist;
-- parses the JSON-LD and composition data;
-- checks composition references and restriction definitions;
-- preserves every asserted class when generating entity type classes;
-- checks the structural hierarchy, separate statistics classification, relation-based antiparticle classification, quark/antiquark disjointness, baryon/antibaryon/meson axioms, counterpart links and self-conjugate flags;
-- writes Turtle and reparses the result;
+
+- parses every required Turtle module;
+- scopes blank nodes by source module before merging;
+- checks that all required modules and the ontology declaration are present;
+- reparses the combined Turtle output;
+- checks key hierarchy, statistics, antiparticle, self-conjugacy and composition invariants;
+- checks that composition/type classes are declared, used by individuals, and pairwise disjoint;
 - checks that the legacy constituent-occurrence vocabulary is absent.
 
-The bundled example was generated successfully and reparsed as Turtle. The static checks also inspect the intended property characteristics and class restrictions. These checks are not a formal OWL 2 DL profile validation or a reasoner consistency test. Run an OWL 2 DL profile check and a reasoner such as HermiT in Protégé before treating the ontology as formally validated.
+These are parsing and project-specific structural regression checks. They are **not** a formal OWL 2 DL profile validation or a DL reasoner consistency test. Run the OWL 2 DL profile check and a reasoner such as HermiT in Protégé before treating the ontology as formally validated.
 
-Also review scientific values and scope before academic use. The project is an educational model, not an independent scientific validation of all data.
-
-## Git
-
-The `.gitignore` excludes `.venv/`, `venv/`, Python caches, tests/lint caches, build directories and common editor/OS files. JSON/JSON-LD sources and generated Turtle are not ignored by default.
+Review scientific scope and reference values before academic use. This is an educational model, not an independent scientific validation of all data.

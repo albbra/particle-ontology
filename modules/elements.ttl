@@ -1,0 +1,58 @@
+# Chemical element module: selected element individuals and attributes.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Beryllium a :ChemicalElement ;
+    rdfs:label "Beryllium"@en ;
+    :hasAtomicNumber 4 ;
+    :hasIsotope :Beryllium9 .
+
+:Boron a :ChemicalElement ;
+    rdfs:label "Boron"@en ;
+    :hasAtomicNumber 5 ;
+    :hasIsotope :Boron11 .
+
+:Carbon a :ChemicalElement ;
+    rdfs:label "Carbon"@en ;
+    :hasAtomicNumber 6 ;
+    :hasIsotope :Carbon12 .
+
+:Fluorine a :ChemicalElement ;
+    rdfs:label "Fluorine"@en ;
+    :hasAtomicNumber 9 ;
+    :hasIsotope :Fluorine19 .
+
+:Helium a :ChemicalElement ;
+    rdfs:label "Helium"@en ;
+    :hasAtom :HeliumAtom ;
+    :hasAtomicNumber 2 ;
+    :hasIsotope :Helium4 .
+
+:Hydrogen a :ChemicalElement ;
+    rdfs:label "Hydrogen"@en ;
+    :hasAtom :HydrogenAtom ;
+    :hasAtomicNumber 1 ;
+    :hasIsotope :Hydrogen1 .
+
+:Lithium a :ChemicalElement ;
+    rdfs:label "Lithium"@en ;
+    :hasAtomicNumber 3 ;
+    :hasIsotope :Lithium7 .
+
+:Neon a :ChemicalElement ;
+    rdfs:label "Neon"@en ;
+    :hasAtomicNumber 10 ;
+    :hasIsotope :Neon20 .
+
+:Nitrogen a :ChemicalElement ;
+    rdfs:label "Nitrogen"@en ;
+    :hasAtomicNumber 7 ;
+    :hasIsotope :Nitrogen14 .
+
+:Oxygen a :ChemicalElement ;
+    rdfs:label "Oxygen"@en ;
+    :hasAtomicNumber 8 ;
+    :hasIsotope :Oxygen16 .
+

@@ -1,0 +1,326 @@
+# Schema module: ontology declaration, classes, properties, and logical axioms.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/particle-element-ontology> a owl:Ontology ;
+    rdfs:label "Particle and Chemical Element Ontology"@en ;
+    dcterms:description "An educational OWL ontology representing selected Standard Model particles, composite particles, atoms, chemical elements, and selected isotopes."@en ;
+    rdfs:comment "Antiparticle membership is inferred from isAntiparticleOf relationships; self-conjugate particles are flagged with isSelfConjugate."@en,
+        "Composition quantities are represented by OWL 2 DL qualified-cardinality restrictions. No named constituent-occurrence individuals are generated."@en,
+        "Fundamental versus composite structure is modeled separately from fermionic versus bosonic statistics using hasParticleStatistics and the ParticleStatistics value individuals."@en,
+        "Mass values are approximate reference values. Quark masses depend on the renormalization scheme and scale. Neutrino mass limits are represented separately from measured masses. This ontology is an educational model, not a complete physical theory."@en,
+        "Scientific source data and schema axioms are maintained in modular Turtle files and merged by the project generator."@en ;
+    owl:versionInfo "2" .
+
+:Antiparticle a owl:Class ;
+    rdfs:label "Antiparticle"@en ;
+    rdfs:comment "A particle corresponding to another particle, with the opposite values of applicable additive quantum numbers. Antiparticles may be fundamental or composite particles."@en ;
+    rdfs:subClassOf :Particle ;
+    owl:equivalentClass [ a owl:Restriction ;
+            owl:onProperty :isAntiparticleOf ;
+            owl:someValuesFrom :Particle ] .
+
+:GaugeBoson a owl:Class ;
+    rdfs:label "Gauge boson"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue :Bosonic ;
+            owl:onProperty :hasParticleStatistics ],
+        :FundamentalParticle ;
+    owl:disjointWith :ScalarBoson .
+
+:hasAntiparticle a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has antiparticle"@en ;
+    rdfs:domain :Particle ;
+    rdfs:range :Particle ;
+    owl:inverseOf :isAntiparticleOf .
+
+:hasAtom a owl:ObjectProperty ;
+    rdfs:label "has atom"@en ;
+    rdfs:comment "Relates a chemical element to an example atom of that element."@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:range :Atom ;
+    owl:inverseOf :atomOfElement .
+
+:hasAtomicNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has atomic number"@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:range xsd:positiveInteger .
+
+:hasElectricCharge a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has electric charge"@en ;
+    rdfs:comment "Electric charge in units of the elementary charge e."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:hasMassMeVc2 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has mass (MeV/c²)"@en ;
+    rdfs:comment "Approximate rest mass in MeV/c². Values should be interpreted with the caveats in the ontology description."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:hasMassNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has mass number"@en ;
+    rdfs:comment "Mass number A = proton number Z + neutron number N."@en ;
+    rdfs:domain :Isotope ;
+    rdfs:range xsd:positiveInteger .
+
+:hasMassUpperLimitMeVc2 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has mass upper limit (MeV/c²)"@en ;
+    rdfs:comment "An upper bound, not a measured or exact mass."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:hasNeutronNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has neutron number"@en ;
+    rdfs:domain :AtomicNucleus ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:hasProtonNumber a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has proton number"@en ;
+    rdfs:domain :AtomicNucleus ;
+    rdfs:range xsd:nonNegativeInteger .
+
+:hasSpin a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "has spin"@en ;
+    rdfs:comment "Spin quantum number."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:decimal .
+
+:isSelfConjugate a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "is self-conjugate"@en ;
+    rdfs:comment "True when a particle is identical to its own antiparticle. This flag is kept distinct from the directed isAntiparticleOf relation used for distinct particle/antiparticle individuals."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:boolean .
+
+:massValueStatus a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "mass value status"@en ;
+    rdfs:comment "Indicates whether a mass value is approximate, measured, or an upper limit. Do not interpret approximate educational values as precision measurements."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range xsd:string .
+
+:Baryon a owl:Class ;
+    rdfs:label "Baryon"@en ;
+    rdfs:comment "A hadron whose valence-quark model contains three quarks."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:allValuesFrom :Quark ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:onClass :Quark ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "3"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:hasValue :Fermionic ;
+            owl:onProperty :hasParticleStatistics ],
+        :Hadron ;
+    owl:disjointWith :Antibaryon,
+        :Meson .
+
+:Lepton a owl:Class ;
+    rdfs:label "Lepton"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue :Fermionic ;
+            owl:onProperty :hasParticleStatistics ],
+        :FundamentalParticle .
+
+:ScalarBoson a owl:Class ;
+    rdfs:label "Scalar boson"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue :Bosonic ;
+            owl:onProperty :hasParticleStatistics ],
+        :FundamentalParticle .
+
+:atomOfElement a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "atom of element"@en ;
+    rdfs:domain :Atom ;
+    rdfs:range :ChemicalElement .
+
+:hasIsotope a owl:ObjectProperty ;
+    rdfs:label "has isotope"@en ;
+    rdfs:domain :ChemicalElement ;
+    rdfs:range :Isotope ;
+    owl:inverseOf :isotopeOf .
+
+:hasIsotopeNucleus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has isotope nucleus"@en ;
+    rdfs:domain :Isotope ;
+    rdfs:range :AtomicNucleus .
+
+:hasNucleus a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has nucleus"@en ;
+    rdfs:domain :Atom ;
+    rdfs:range :AtomicNucleus ;
+    rdfs:subPropertyOf :hasConstituent .
+
+:Antibaryon a owl:Class ;
+    rdfs:label "Antibaryon"@en ;
+    rdfs:comment "A hadron with baryon number −1 whose valence composition contains three antiquarks."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :Antiquark ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "3"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom :Antiquark ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:hasValue :Fermionic ;
+            owl:onProperty :hasParticleStatistics ],
+        :Hadron ;
+    owl:disjointWith :Baryon,
+        :Meson .
+
+:Meson a owl:Class ;
+    rdfs:label "Meson"@en ;
+    rdfs:comment "A hadron whose valence-quark model contains a quark and an antiquark."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :Antiquark ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :Quark ;
+            owl:onProperty :hasConstituent ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:unionOf ( :Quark :Antiquark ) ] ;
+            owl:onProperty :hasConstituent ],
+        [ a owl:Restriction ;
+            owl:hasValue :Bosonic ;
+            owl:onProperty :hasParticleStatistics ],
+        :Hadron ;
+    owl:disjointWith :Antibaryon .
+
+:QuarkLikeParticle a owl:Class ;
+    rdfs:label "Quark-like particle"@en ;
+    rdfs:comment "A fermionic particle carrying colour charge, represented here as a quark or antiquark."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:hasValue :Fermionic ;
+            owl:onProperty :hasParticleStatistics ],
+        :FundamentalParticle ;
+    owl:disjointWith :Lepton .
+
+:isAntiparticleOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "is antiparticle of"@en ;
+    rdfs:domain :Particle ;
+    rdfs:range :Particle .
+
+:isotopeOf a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "isotope of"@en ;
+    rdfs:domain :Isotope ;
+    rdfs:range :ChemicalElement .
+
+:Hadron a owl:Class ;
+    rdfs:label "Hadron"@en ;
+    rdfs:subClassOf :CompositeParticle .
+
+:ParticleStatistics a owl:Class ;
+    rdfs:label "Particle statistics"@en ;
+    rdfs:comment "The quantum-statistical classification of a particle: fermionic or bosonic. This is independent of whether the particle is fundamental or composite."@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( :Fermionic :Bosonic ) ] .
+
+:Antiquark a owl:Class ;
+    rdfs:label "Antiquark"@en ;
+    rdfs:comment "The antiparticle counterpart of a quark, with the corresponding opposite additive quantum numbers."@en ;
+    rdfs:subClassOf :QuarkLikeParticle ;
+    owl:disjointWith :Quark .
+
+:Atom a owl:Class ;
+    rdfs:label "Atom"@en ;
+    rdfs:comment "An electrically neutral or ionized atomic system consisting of a nucleus and electrons. This ontology's example atoms are neutral."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :AtomicNucleus ;
+            owl:onProperty :hasNucleus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        :CompositeParticle .
+
+:FundamentalParticle a owl:Class ;
+    rdfs:label "Fundamental particle"@en ;
+    rdfs:subClassOf :Particle ;
+    owl:disjointWith :CompositeParticle .
+
+:Bosonic a :ParticleStatistics,
+        owl:NamedIndividual ;
+    rdfs:label "Bosonic"@en ;
+    rdfs:comment "Statistics obeying Bose–Einstein statistics; associated with integer spin."@en .
+
+:CompositeParticle a owl:Class ;
+    rdfs:label "Composite particle"@en ;
+    rdfs:subClassOf :Particle .
+
+:Fermionic a :ParticleStatistics,
+        owl:NamedIndividual ;
+    rdfs:label "Fermionic"@en ;
+    rdfs:comment "Statistics obeying Fermi–Dirac statistics; associated with half-integer spin."@en ;
+    owl:differentFrom :Bosonic .
+
+:Isotope a owl:Class ;
+    rdfs:label "Isotope"@en ;
+    rdfs:comment "A nuclide characterized by a particular number of protons and neutrons, belonging to a chemical element."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass :ChemicalElement ;
+            owl:onProperty :isotopeOf ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:onClass :AtomicNucleus ;
+            owl:onProperty :hasIsotopeNucleus ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+
+:Quark a owl:Class ;
+    rdfs:label "Quark"@en ;
+    rdfs:subClassOf :QuarkLikeParticle .
+
+:AtomicNucleus a owl:Class ;
+    rdfs:label "Atomic nucleus"@en ;
+    rdfs:subClassOf :CompositeParticle ;
+    owl:disjointWith :Atom .
+
+:ChemicalElement a owl:Class ;
+    rdfs:label "Chemical element"@en ;
+    rdfs:comment "A type of atom defined by its proton number (atomic number)."@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty :hasIsotope ;
+            owl:someValuesFrom :Isotope ] .
+
+:hasParticleStatistics a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has particle statistics"@en ;
+    rdfs:comment "Links a particle to its fermionic or bosonic statistical classification. It is independent of the structural fundamental/composite hierarchy."@en ;
+    rdfs:domain :Particle ;
+    rdfs:range :ParticleStatistics .
+
+:hasConstituent a owl:ObjectProperty ;
+    rdfs:label "has constituent"@en ;
+    rdfs:comment "Relates a composite particle, atomic nucleus or atom to the types of entities that constitute it. Quantities are expressed through OWL 2 DL qualified-cardinality restrictions."@en ;
+    rdfs:domain :CompositeParticle ;
+    rdfs:range :Particle .
+
+:Particle a owl:Class ;
+    rdfs:label "Particle"@en ;
+    rdfs:comment "A fundamental or composite physical particle in the scope of this ontology."@en .
+
+[] a owl:Restriction ;
+    owl:onClass :Particle ;
+    owl:onProperty :hasConstituent ;
+    owl:qualifiedCardinality "2"^^xsd:nonNegativeInteger .
+

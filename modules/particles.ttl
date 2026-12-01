@@ -1,0 +1,156 @@
+# Particle module: elementary and composite particle individuals.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:BottomQuark a :Quark ;
+    rdfs:label "Bottom quark"@en ;
+    :hasAntiparticle :AntiBottomQuark ;
+    :hasElectricCharge -0.3333333 ;
+    :hasMassMeVc2 4180.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:CharmQuark a :Quark ;
+    rdfs:label "Charm quark"@en ;
+    :hasAntiparticle :AntiCharmQuark ;
+    :hasElectricCharge 0.6666667 ;
+    :hasMassMeVc2 1270.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:DownQuark a :Quark ;
+    rdfs:label "Down quark"@en ;
+    :hasAntiparticle :AntiDownQuark ;
+    :hasElectricCharge -0.3333333 ;
+    :hasMassMeVc2 4.7 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:Electron a :Lepton ;
+    rdfs:label "Electron"@en ;
+    :hasAntiparticle :Positron ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 0.510999 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:ElectronNeutrino a :Lepton ;
+    rdfs:label "Electron neutrino"@en ;
+    :hasAntiparticle :ElectronAntineutrino ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 ;
+    rdfs:comment "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."@en .
+
+:Gluon a :GaugeBoson ;
+    rdfs:label "Gluon"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 0.0 ;
+    :hasSpin 1.0 ;
+    :isSelfConjugate true ;
+    :massValueStatus "approximate reference value" .
+
+:HiggsBoson a :ScalarBoson ;
+    rdfs:label "Higgs boson"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 125100.0 ;
+    :hasSpin 0.0 ;
+    :isSelfConjugate true ;
+    :massValueStatus "approximate reference value" .
+
+:Muon a :Lepton ;
+    rdfs:label "Muon"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 105.658 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:MuonNeutrino a :Lepton ;
+    rdfs:label "Muon neutrino"@en ;
+    :hasAntiparticle :MuonAntineutrino ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 .
+
+:Neutron a :Baryon ;
+    rdfs:label "Neutron"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 939.565 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:Photon a :GaugeBoson ;
+    rdfs:label "Photon"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 0.0 ;
+    :hasSpin 1.0 ;
+    :isSelfConjugate true ;
+    :massValueStatus "approximate reference value" .
+
+:Proton a :Baryon ;
+    rdfs:label "Proton"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 938.272 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:StrangeQuark a :Quark ;
+    rdfs:label "Strange quark"@en ;
+    :hasAntiparticle :AntiStrangeQuark ;
+    :hasElectricCharge -0.3333333 ;
+    :hasMassMeVc2 93.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:Tau a :Lepton ;
+    rdfs:label "Tau"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 1776.86 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:TauNeutrino a :Lepton ;
+    rdfs:label "Tau neutrino"@en ;
+    :hasAntiparticle :TauAntineutrino ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 .
+
+:TopQuark a :Quark ;
+    rdfs:label "Top quark"@en ;
+    :hasAntiparticle :AntiTopQuark ;
+    :hasElectricCharge 0.6666667 ;
+    :hasMassMeVc2 172500.0 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:UpQuark a :Quark ;
+    rdfs:label "Up quark"@en ;
+    :hasAntiparticle :AntiUpQuark ;
+    :hasElectricCharge 0.6666667 ;
+    :hasMassMeVc2 2.2 ;
+    :hasSpin 0.5 ;
+    :massValueStatus "approximate reference value" .
+
+:WPlusBoson a :GaugeBoson ;
+    rdfs:label "W plus boson"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 80377.0 ;
+    :hasSpin 1.0 ;
+    :isAntiparticleOf :WMinusBoson ;
+    :massValueStatus "approximate reference value" .
+
+:Z0Boson a :GaugeBoson ;
+    rdfs:label "Z boson"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 91187.6 ;
+    :hasSpin 1.0 ;
+    :isSelfConjugate true ;
+    :massValueStatus "approximate reference value" .
+
+:WMinusBoson a :GaugeBoson ;
+    rdfs:label "W minus boson"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 80377.0 ;
+    :hasSpin 1.0 ;
+    :massValueStatus "approximate reference value" .
+

@@ -1,9 +1,9 @@
 {
   "base_iri": "http://example.org/particle-element-ontology#",
   "ontology_iri": "http://example.org/particle-element-ontology",
-  "version": "2.1",
+  "version": "2",
   "label": "Particle and Chemical Element Ontology",
-  "description": "A data-driven ontology of selected particles, chemical elements, isotopes, nuclei and atoms, with structural particle classes separated from quantum statistics.",
+  "description": "A data-driven OWL ontology of selected particles, chemical elements, isotopes, nuclei and atoms, with structural particle classes separated from quantum statistics.",
   "composition_property": "hasConstituent",
   "species_class_suffix": "Type"
 }

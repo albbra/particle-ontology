@@ -1,0 +1,15 @@
+# Atom module: selected atom individuals and their nuclei/elements.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+:HeliumAtom a :Atom ;
+    rdfs:label "Helium-4 atom"@en ;
+    :atomOfElement :Helium ;
+    :hasNucleus :Helium4Nucleus .
+
+:HydrogenAtom a :Atom ;
+    rdfs:label "Hydrogen-1 atom"@en ;
+    :atomOfElement :Hydrogen ;
+    :hasNucleus :Hydrogen1Nucleus .
+

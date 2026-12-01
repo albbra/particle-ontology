@@ -1,0 +1,115 @@
+# Antiparticle module: antiparticle individuals and counterpart relationships.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:AntiBottomQuark a :Antiquark ;
+    rdfs:label "Bottom antiquark"@en ;
+    :hasElectricCharge 0.3333333 ;
+    :hasMassMeVc2 4180.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :BottomQuark ;
+    :massValueStatus "approximate reference value" .
+
+:AntiCharmQuark a :Antiquark ;
+    rdfs:label "Charm antiquark"@en ;
+    :hasElectricCharge -0.6666667 ;
+    :hasMassMeVc2 1270.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :CharmQuark ;
+    :massValueStatus "approximate reference value" .
+
+:AntiDownQuark a :Antiquark ;
+    rdfs:label "Down antiquark"@en ;
+    :hasElectricCharge 0.3333333 ;
+    :hasMassMeVc2 4.7 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :DownQuark ;
+    :massValueStatus "approximate reference value" .
+
+:AntiMuon a :Lepton ;
+    rdfs:label "Antimuon"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 105.658 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :Muon ;
+    :massValueStatus "approximate reference value" .
+
+:AntiStrangeQuark a :Antiquark ;
+    rdfs:label "Strange antiquark"@en ;
+    :hasElectricCharge 0.3333333 ;
+    :hasMassMeVc2 93.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :StrangeQuark ;
+    :massValueStatus "approximate reference value" .
+
+:AntiTau a :Lepton ;
+    rdfs:label "Antitau"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 1776.86 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :Tau ;
+    :massValueStatus "approximate reference value" .
+
+:AntiTopQuark a :Antiquark ;
+    rdfs:label "Top antiquark"@en ;
+    :hasElectricCharge -0.6666667 ;
+    :hasMassMeVc2 172500.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :TopQuark ;
+    :massValueStatus "approximate reference value" .
+
+:AntiUpQuark a :Antiquark ;
+    rdfs:label "Up antiquark"@en ;
+    :hasElectricCharge -0.6666667 ;
+    :hasMassMeVc2 2.2 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :UpQuark ;
+    :massValueStatus "approximate reference value" .
+
+:Antineutron a :Antibaryon ;
+    rdfs:label "Antineutron"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasMassMeVc2 939.565 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :Neutron ;
+    :massValueStatus "approximate reference value" .
+
+:Antiproton a :Antibaryon ;
+    rdfs:label "Antiproton"@en ;
+    :hasElectricCharge -1.0 ;
+    :hasMassMeVc2 938.272 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :Proton ;
+    :massValueStatus "approximate reference value" .
+
+:ElectronAntineutrino a :Lepton ;
+    rdfs:label "Electron antineutrino"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :ElectronNeutrino ;
+    rdfs:comment "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."@en .
+
+:MuonAntineutrino a :Lepton ;
+    rdfs:label "Muon antineutrino"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :MuonNeutrino ;
+    rdfs:comment "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."@en .
+
+:Positron a :Lepton ;
+    rdfs:label "Positron"@en ;
+    :hasElectricCharge 1.0 ;
+    :hasMassMeVc2 0.510999 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :Electron ;
+    :massValueStatus "approximate reference value" .
+
+:TauAntineutrino a :Lepton ;
+    rdfs:label "Tau antineutrino"@en ;
+    :hasElectricCharge 0.0 ;
+    :hasSpin 0.5 ;
+    :isAntiparticleOf :TauNeutrino ;
+    rdfs:comment "Individual neutrino mass is not assigned here; neutrino mass limits are model- and measurement-dependent."@en .
+

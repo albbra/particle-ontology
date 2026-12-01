@@ -1,0 +1,66 @@
+# Isotope module: selected isotope individuals and element relationships.
+
+@prefix : <http://example.org/particle-element-ontology#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Beryllium9 a :Isotope ;
+    rdfs:label "Beryllium-9"@en ;
+    :hasIsotopeNucleus :Beryllium9Nucleus ;
+    :hasMassNumber 9 ;
+    :isotopeOf :Beryllium .
+
+:Boron11 a :Isotope ;
+    rdfs:label "Boron-11"@en ;
+    :hasIsotopeNucleus :Boron11Nucleus ;
+    :hasMassNumber 11 ;
+    :isotopeOf :Boron .
+
+:Carbon12 a :Isotope ;
+    rdfs:label "Carbon-12"@en ;
+    :hasIsotopeNucleus :Carbon12Nucleus ;
+    :hasMassNumber 12 ;
+    :isotopeOf :Carbon .
+
+:Fluorine19 a :Isotope ;
+    rdfs:label "Fluorine-19"@en ;
+    :hasIsotopeNucleus :Fluorine19Nucleus ;
+    :hasMassNumber 19 ;
+    :isotopeOf :Fluorine .
+
+:Helium4 a :Isotope ;
+    rdfs:label "Helium-4"@en ;
+    :hasIsotopeNucleus :Helium4Nucleus ;
+    :hasMassNumber 4 ;
+    :isotopeOf :Helium .
+
+:Hydrogen1 a :Isotope ;
+    rdfs:label "Hydrogen-1 (protium)"@en ;
+    :hasIsotopeNucleus :Hydrogen1Nucleus ;
+    :hasMassNumber 1 ;
+    :isotopeOf :Hydrogen .
+
+:Lithium7 a :Isotope ;
+    rdfs:label "Lithium-7"@en ;
+    :hasIsotopeNucleus :Lithium7Nucleus ;
+    :hasMassNumber 7 ;
+    :isotopeOf :Lithium .
+
+:Neon20 a :Isotope ;
+    rdfs:label "Neon-20"@en ;
+    :hasIsotopeNucleus :Neon20Nucleus ;
+    :hasMassNumber 20 ;
+    :isotopeOf :Neon .
+
+:Nitrogen14 a :Isotope ;
+    rdfs:label "Nitrogen-14"@en ;
+    :hasIsotopeNucleus :Nitrogen14Nucleus ;
+    :hasMassNumber 14 ;
+    :isotopeOf :Nitrogen .
+
+:Oxygen16 a :Isotope ;
+    rdfs:label "Oxygen-16"@en ;
+    :hasIsotopeNucleus :Oxygen16Nucleus ;
+    :hasMassNumber 16 ;
+    :isotopeOf :Oxygen .
+
