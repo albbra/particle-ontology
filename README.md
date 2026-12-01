@@ -149,3 +149,12 @@ The generator:
 These are parsing and project-specific structural regression checks. They are **not** a formal OWL 2 DL profile validation or a DL reasoner consistency test. Run the OWL 2 DL profile check and a reasoner such as HermiT in Protégé before treating the ontology as formally validated.
 
 Review scientific scope and reference values before academic use. This is an educational model, not an independent scientific validation of all data.
+
+## License
+
+- Ontology and documentation: Creative Commons
+  Attribution 4.0 International (CC BY 4.0).
+- Python source code: MIT License.
+
+See the respective license files in the repository
+for the full license terms.
